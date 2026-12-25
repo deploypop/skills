@@ -26,6 +26,8 @@ npx -y skills add deploypop/skills -g -a codex claude-code -y
 
 首次检查时，技能通过 npm 获取 [deploypop@0.2.0](https://www.npmjs.com/package/deploypop/v/0.2.0)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
 
+DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.2.0) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
+
 支持含 index.html 的静态网页、Vite 项目和有 start 脚本的 Node.js 应用。请选中单个项目，移除凭据和私人资料。使用私有服务或首次迁移已有数据库时，请走[终端流程](https://github.com/deploypop/cli/blob/main/docs/README.zh-CN.md)。更新技能可重新运行安装命令。
 
 反馈问题时请说明操作系统、Node.js 版本和脱敏后的报错。请勿发送登录链接、验证码或私人文件。
