@@ -22,11 +22,13 @@ npx -y skills add deploypop/skills -g -a codex claude-code -y
 
 请使用同一台电脑上的浏览器和已解锁的系统凭据库。验证码只在自动打开的本机登录页输入。确认目标和文件清单后才会上传。公网版本核验通过，助手会给出网址。访客无需登录。
 
+发布前会提示缺图和依赖本机的接口等常见问题。发布后用本机 Chrome 检查桌面和手机宽度下的首页。未安装 Chrome 或检查未通过时，先按提示复查，无需重复上传。按钮和业务流程仍需单独验证。
+
 ## 运行方式
 
-首次检查时，技能通过 npm 获取 [deploypop@0.2.0](https://www.npmjs.com/package/deploypop/v/0.2.0)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
+首次检查时，技能通过 npm 获取 [deploypop@0.3.0](https://www.npmjs.com/package/deploypop/v/0.3.0)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
 
-DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.2.0) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
+DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.3.0) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
 
 支持含 index.html 的静态网页、Vite 项目和有 start 脚本的 Node.js 应用。请选中单个项目，移除凭据和私人资料。使用私有服务或首次迁移已有数据库时，请走[终端流程](https://github.com/deploypop/cli/blob/main/docs/README.zh-CN.md)。更新技能可重新运行安装命令。
 

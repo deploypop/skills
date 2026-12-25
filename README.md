@@ -22,11 +22,13 @@ When the page is ready to share, ask:
 
 Use a local desktop session with a browser and an unlocked system credential store. Enter your email code only on the local sign-in page. Review the target and file list before approving. The assistant returns a link once the public release passes verification. Visitors need no account.
 
+Before uploading, the skill flags issues such as missing images and requests to localhost. After publishing, it uses Chrome on your computer to check the homepage at desktop and mobile widths. If Chrome is missing or the check fails, follow the diagnostic and recheck without uploading again. Test buttons and workflows separately.
+
 ## How it works
 
-The first check uses npm to fetch [deploypop@0.2.0](https://www.npmjs.com/package/deploypop/v/0.2.0) with install scripts disabled. It caches that version under `~/.deploypop/skill-cli`, outside your website. No global DeployPop install is needed. The check itself never uploads your project.
+The first check uses npm to fetch [deploypop@0.3.0](https://www.npmjs.com/package/deploypop/v/0.3.0) with install scripts disabled. It caches that version under `~/.deploypop/skill-cli`, outside your website. No global DeployPop install is needed. The check itself never uploads your project.
 
-DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.2.0) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
+DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.3.0) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
 
 Supports static folders with index.html, Vite and Node.js apps with a start script. Choose a single app folder. Remove secrets and private information before sharing. Use the [terminal workflow](https://github.com/deploypop/cli#quickstart) for a private server or a first import of existing data. Re-run the install command for updates.
 
