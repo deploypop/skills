@@ -16,13 +16,27 @@ Open your project in a new session. Try a file check first.
 
 > Use DeployPop to check this page. Tell me what would be uploaded. Don't publish it yet.
 
-When the page is ready to share, ask:
+To authorize local edits, try this request.
 
-> Publish this page with DeployPop. Let me review the files and approve public access in my browser.
+> Use DeployPop to fix the publishing problems in this project. Preserve my changes and test mobile and desktop locally. Don't publish yet.
+
+If you used **Copy for local AI** on the website, paste the task into your project chat. You can also attach `deploypop-repair.json` and ask the assistant to check the findings against your project and fix them. Keep the report outside the publish folder. The website does not control your assistant.
+
+When the page is ready to share, try this request.
+
+> Publish this page with DeployPop. Fix problems you can reproduce and retest. Let me review the files and approve public access in my browser.
 
 Use a local desktop session with a browser and an unlocked system credential store. Enter your email code only on the local sign-in page. Review the target and file list before approving. The assistant returns a link once the public release passes verification. Visitors need no account.
 
 Before uploading, the skill flags issues such as missing images and requests to localhost. After publishing, it uses Chrome on your computer to check the homepage at desktop and mobile widths. If Chrome is missing or the check fails, follow the diagnostic and recheck without uploading again. Test buttons and workflows separately.
+
+## What automatic repair covers
+
+Skill 0.5.0 guides your local coding assistant through source edits. A check-only request leaves the files alone. Review the changes and tests after repair. The assistant defaults to three rounds of local edits at most and stops when it lacks evidence or makes no progress. Each upload still requires your browser approval.
+
+- For static sites, Chrome can render the homepage from an in-memory snapshot on your computer. The assistant checks resource paths, capitalization, script errors and mobile layout. Rendering runs page scripts, so only use it on trusted projects. Test external services and workflows separately.
+- For Vite and Node.js projects, the assistant uses the actual build or startup error to inspect the project and run appropriate tests.
+- The assistant flags missing files, unknown endpoints, data migrations and permission issues. If a previous submission has an uncertain outcome, it checks the existing release before considering another upload.
 
 ## How it works
 

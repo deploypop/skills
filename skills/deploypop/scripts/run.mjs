@@ -59,15 +59,24 @@ function fail(message) {
 }
 if (Number(process.versions.node.split('.')[0]) < 20) {
   fail('DeployPop requires Node.js 20+ and npm. 请安装 Node.js 20 或更高版本及 npm。')
-} else if (!['preview', 'agent', 'status'].includes(command)) {
-  fail('Expected preview, agent or status.')
+} else if (!['preview', 'diagnose', 'agent', 'status'].includes(command)) {
+  fail('Expected preview, diagnose, agent or status.')
 } else {
   let cli
   try { cli = install() }
   catch {
     fail('Cannot load deploypop@' + version + '. Check npm, network and ~/.deploypop/skill-cli permissions. 请检查 npm、网络和缓存目录权限。')
   }
-  if (cli) {
+  if (cli && command === 'diagnose') {
+    try {
+      const { diagnose } = await import('./diagnose.mjs')
+      console.log(JSON.stringify(await diagnose(cli, args)))
+    } catch {
+      console.error(JSON.stringify({status:'diagnosis_failed', scope:'local',
+        message:'Check preview first. Usage: diagnose <project> [--runtime static|vite|node] [--render]'}))
+      process.exitCode = 1
+    }
+  } else if (cli) {
     process.argv = [process.execPath, cli, command, ...args]
     await import(pathToFileURL(cli).href)
   }
