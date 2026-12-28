@@ -1,83 +1,37 @@
-// A skills installer copies only this skill directory. Resolve the matching
-// CLI outside the user's website, even if it has its own npm configuration.
-import { createHash } from 'node:crypto'
-import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs'
-import { homedir } from 'node:os'
-import { join, dirname, delimiter, isAbsolute } from 'node:path'
-import { pathToFileURL } from 'node:url'
-
-// First-party package from https://github.com/deploypop/cli/releases/tag/v0.4.0
-// The lock pins SHA-512 for the CLI and each dependency, including optional binaries.
-const lock = readFileSync(new URL('./cli-lock.json', import.meta.url))
-const manifest = JSON.parse(lock).packages['']
-const version = manifest.dependencies.deploypop
-const revision = createHash('sha256').update(lock).digest('hex').slice(0, 16)
-const cache = join(homedir(), '.deploypop', 'skill-cli')
-const target = join(cache, version + '-' + process.platform + '-' + process.arch + '-' + revision)
-
-function entry(dir) {
-  const root = join(dir, 'node_modules', 'deploypop')
-  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-  const file = join(root, 'bin', 'deploypop.js')
-  if (pkg.name !== 'deploypop' || pkg.version !== version || !existsSync(file)) throw Error()
-  return file
-}
-
-function install() {
-  if (existsSync(target)) return entry(target)
-  mkdirSync(cache, { recursive: true, mode: 0o700 })
-  const tmp = mkdtempSync(join(cache, 'install-'))
-  try {
-    writeFileSync(join(tmp, 'package.json'), JSON.stringify({ ...manifest, private: true }))
-    writeFileSync(join(tmp, 'package-lock.json'), lock)
-    const args = ['ci', '--prefix', '.', '--global=false', '--ignore-scripts', '--include=optional',
-      '--no-audit', '--no-fund', '--registry=https://registry.npmjs.org/']
-    const windows = process.platform === 'win32'
-    // No project path, command arguments or file contents are passed to npm.
-    const paths = (process.env.PATH || '').split(delimiter).filter(p =>
-      isAbsolute(p) && p !== process.cwd() && !/[\\/]node_modules[\\/]\.bin[\\/]?$/.test(p))
-    const env = { ...process.env, PATH: [dirname(process.execPath), ...paths].join(delimiter) }
-    for (const key of Object.keys(env)) {
-      if (/^npm_config_/i.test(key) && !/^npm_config_(cache|offline|prefer_offline|fetch_retries)$/i.test(key)) delete env[key]
-    }
-    const child = spawnSync(windows ? 'cmd.exe' : 'npm', windows ? ['/d', '/c', 'npm.cmd', ...args] : args,
-      { cwd: tmp, env, timeout: 120000, stdio: 'ignore', windowsHide: true })
-    if (child.status !== 0) throw Error()
-    entry(tmp)
-    // Parallel first runs may finish together. Only use a complete installation.
-    try { renameSync(tmp, target) }
-    catch (err) { if (!existsSync(target)) throw err }
-    return entry(target)
-  } finally { rmSync(tmp, { recursive: true, force: true }) }
-}
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 const [command, ...args] = process.argv.slice(2)
 function fail(message) {
-  console.error(JSON.stringify({ status: 'setup_failed', message }))
+  console.error(JSON.stringify({status:'setup_failed',message}))
   process.exitCode = 1
 }
-if (Number(process.versions.node.split('.')[0]) < 20) {
-  fail('DeployPop requires Node.js 20+ and npm. 请安装 Node.js 20 或更高版本及 npm。')
-} else if (!['preview', 'diagnose', 'agent', 'status'].includes(command)) {
-  fail('Expected preview, diagnose, agent or status.')
-} else {
-  let cli
-  try { cli = install() }
-  catch {
-    fail('Cannot load deploypop@' + version + '. Check npm, network and ~/.deploypop/skill-cli permissions. 请检查 npm、网络和缓存目录权限。')
+async function main() {
+  if (Number(process.versions.node.split('.')[0]) < 20) return fail('DeployPop requires Node.js 20+ and npm.')
+  if (!['guide','version','preview','diagnose','agent','status'].includes(command)) {
+    return fail('Expected guide, version, preview, diagnose, agent or status.')
   }
-  if (cli && command === 'diagnose') {
-    try {
-      const { diagnose } = await import('./diagnose.mjs')
-      console.log(JSON.stringify(await diagnose(cli, args)))
-    } catch {
-      console.error(JSON.stringify({status:'diagnosis_failed', scope:'local',
-        message:'Check preview first. Usage: diagnose <project> [--runtime static|vite|node] [--render]'}))
-      process.exitCode = 1
-    }
-  } else if (cli) {
-    process.argv = [process.execPath, cli, command, ...args]
-    await import(pathToFileURL(cli).href)
+  let selected, fallbackCLI
+  try {
+    const { select, bundled } = await import('./updates.mjs')
+    fallbackCLI = bundled.cli
+    selected = await select(!['guide','version'].includes(command))
+  } catch {
+    const pkg = fallbackCLI ? 'deploypop@'+fallbackCLI : 'DeployPop'
+    return fail('Cannot load '+pkg+'. Check npm, network and ~/.deploypop permissions. 首次安装需要联网或已有 npm 缓存。')
+  }
+  const {candidate, runtime, cli, check} = selected
+  const {version, dir} = candidate
+  if (check.status==='manual_update') {
+    console.error('manual_update: A new DeployPop Skill requires a manual install. 当前版本继续可用，新版需手动安装。')
+  }
+  if (command==='version') {
+    console.log(JSON.stringify({version,cli:candidate.cli,check:check.status||'not_checked',latest:check.latest}))
+  } else if (command==='guide') {
+    console.log('# DeployPop Skill '+version+' · CLI '+candidate.cli)
+    for (const doc of ['guide','failures']) console.log(readFileSync(join(dir,'references',doc+'.md'),'utf8'))
+  } else {
+    await runtime.execute(cli, command, args)
   }
 }
+await main()

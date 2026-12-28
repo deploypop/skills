@@ -32,11 +32,20 @@ Before uploading, the skill flags issues such as missing images and requests to 
 
 ## What automatic repair covers
 
-Skill 0.5.0 guides your local coding assistant through source edits. A check-only request leaves the files alone. Review the changes and tests after repair. The assistant defaults to three rounds of local edits at most and stops when it lacks evidence or makes no progress. Each upload still requires your browser approval.
+Since 0.5.0, the skill guides your local coding assistant through source edits. A check-only request leaves the files alone. Review the changes and tests after repair. The assistant defaults to three rounds of local edits at most and stops when it lacks evidence or makes no progress. Each upload still requires your browser approval.
 
 - For static sites, Chrome can render the homepage from an in-memory snapshot on your computer. The assistant checks resource paths, capitalization, script errors and mobile layout. Rendering runs page scripts, so only use it on trusted projects. Test external services and workflows separately.
 - For Vite and Node.js projects, the assistant uses the actual build or startup error to inspect the project and run appropriate tests.
 - The assistant flags missing files, unknown endpoints, data migrations and permission issues. If a previous submission has an uncertain outcome, it checks the existing release before considering another upload.
+
+## Automatic updates
+
+**Already using 0.5.0 or earlier?** Run the install command once more and open a new conversation. Starting with 0.6.0, the skill checks GitHub Releases on use at most once every 24 hours. No background service runs. Update checks send no project files, paths or login credentials.
+
+- Compatible releases include instructions, troubleshooting, diagnostics, runtime and a pinned CLI lock. The loader verifies the signature and checks that the CLI starts before switching. Network or validation failures leave the working version available. The first CLI install needs a connection or a populated npm cache.
+- Incompatible releases prompt you to reinstall. The entry point, trigger description, public key and global CLI remain unchanged. Every upload still requires approval. Updates never replay an upload.
+- Ask your assistant to check the DeployPop version. Set `DEPLOYPOP_SKILL_AUTO_UPDATE=0` to keep using the cached version without checking for updates. For offline checks, also set `npm_config_offline=true` and use local operations only.
+- Updates live in `~/.deploypop/skill-updates`. The following CLI ships with this release. Compatible updates can change the pinned version.
 
 ## How it works
 
@@ -44,6 +53,6 @@ The first check uses npm to fetch [deploypop@0.4.0](https://www.npmjs.com/packag
 
 DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.4.0) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
 
-Supports static folders with index.html, Vite and Node.js apps with a start script. Choose a single app folder. Remove secrets and private information before sharing. Use the [terminal workflow](https://github.com/deploypop/cli#quickstart) for a private server or a first import of existing data. Re-run the install command for updates.
+Supports static folders with index.html, Vite and Node.js apps with a start script. Choose a single app folder. Remove secrets and private information before sharing. Use the [terminal workflow](https://github.com/deploypop/cli#quickstart) for a private server or a first import of existing data.
 
 For installation issues, include your OS, Node.js version and a redacted error message. Never send login links, credentials or private files.
