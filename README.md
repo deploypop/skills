@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [CLI](https://github.com/deploypop/cli) · [Help](https://github.com/deploypop/skills/issues)
 
-Turn a page on your computer into a link a friend can open. Check the files for free without signing in. Publishing needs an invited email address. Published pages are public.
+Turn a page on your computer into a link a friend can open. Check the files for free without signing in. Verify your email to sign up for free. You can publish 10 static sites and one Node.js app with an optional database. Published pages are public.
 
 ## Install
 
@@ -26,9 +26,9 @@ Before uploading, the skill flags issues such as missing images and requests to 
 
 ## How it works
 
-The first check uses npm to fetch [deploypop@0.3.0](https://www.npmjs.com/package/deploypop/v/0.3.0) with install scripts disabled. It caches that version under `~/.deploypop/skill-cli`, outside your website. No global DeployPop install is needed. The check itself never uploads your project.
+The first check uses npm to fetch [deploypop@0.4.0](https://www.npmjs.com/package/deploypop/v/0.4.0) with install scripts disabled. It caches that version under `~/.deploypop/skill-cli`, outside your website. No global DeployPop install is needed. The check itself never uploads your project.
 
-DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.3.0) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
+DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.4.0) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
 
 Supports static folders with index.html, Vite and Node.js apps with a start script. Choose a single app folder. Remove secrets and private information before sharing. Use the [terminal workflow](https://github.com/deploypop/cli#quickstart) for a private server or a first import of existing data. Re-run the install command for updates.
 

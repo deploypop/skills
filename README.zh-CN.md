@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [终端用法](https://github.com/deploypop/cli/blob/main/docs/README.zh-CN.md) · [反馈问题](https://github.com/deploypop/skills/issues)
 
-把电脑上的网页变成朋友能打开的网址。不登录也能检查文件。发布需要受邀邮箱，发布后任何人都能打开网页。
+把电脑上的网页变成朋友能打开的网址。不登录也能检查文件。首次验证邮箱即可免费注册。每个账号可发布 10 个静态网页和 1 个可带数据库的 Node.js 应用，发布后任何人都能打开网页。
 
 ## 安装
 
@@ -26,9 +26,9 @@ npx -y skills add deploypop/skills -g -a codex claude-code -y
 
 ## 运行方式
 
-首次检查时，技能通过 npm 获取 [deploypop@0.3.0](https://www.npmjs.com/package/deploypop/v/0.3.0)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
+首次检查时，技能通过 npm 获取 [deploypop@0.4.0](https://www.npmjs.com/package/deploypop/v/0.4.0)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
 
-DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.3.0) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
+DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.4.0) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
 
 支持含 index.html 的静态网页、Vite 项目和有 start 脚本的 Node.js 应用。请选中单个项目，移除凭据和私人资料。使用私有服务或首次迁移已有数据库时，请走[终端流程](https://github.com/deploypop/cli/blob/main/docs/README.zh-CN.md)。更新技能可重新运行安装命令。
 
