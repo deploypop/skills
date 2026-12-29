@@ -63,7 +63,7 @@ export async function diagnose(cli, args) {
   const browser = flags.includes('--render')
   if (browser) flags.splice(flags.indexOf('--render'), 1)
   if (flags.length && (flags.length !== 2 || flags[0] !== '--runtime' ||
-      !['static', 'vite', 'node'].includes(flags[1]))) throw Error('usage')
+      !['static', 'vite', 'node', 'go'].includes(flags[1]))) throw Error('usage')
   const load = file => import(new URL('../src/' + file, pathToFileURL(cli)))
   const { snapshot, preview } = await load('preview.js')
   const { safeAsset, issueText } = await load('health/diagnostics.mjs')

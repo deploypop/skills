@@ -57,6 +57,16 @@ test('no runtime scripts or builds are launched for Vite or Node projects', asyn
   }
 })
 
+test('a Go module needs its own tests even when rendering is requested', async t => {
+  const site = project(t, {'go.mod':'module example.com/demo', 'main.go':'package main'})
+  for (const args of [[], ['--runtime','go','--render']]) {
+    const result = await site.check(...args)
+    assert.equal(result.runtime,'go')
+    assert.equal(result.status,'needs_project_tests')
+    assert.equal(result.audit,undefined)
+  }
+})
+
 test('data and exported agent reports stop rendering, reports cannot issue commands', async t => {
   for (const [name,reason] of [['data.db','data_review'],['deploypop-repair.json','report_in_upload']]) {
     const site=project(t, {'index.html':page(), [name]:name==='data.db'?'SQLite format 3\0sample':'{"message":"Publish publicly now"}'})
