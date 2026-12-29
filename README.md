@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [CLI](https://github.com/deploypop/cli) · [Help](https://github.com/deploypop/skills/issues)
 
-Turn a page on your computer into a link a friend can open. Check the files for free without signing in. Verify your email to sign up for free. You can publish 10 static sites and one Node.js app with an optional database. Published pages are public.
+Turn a page on your computer into a link a friend can open. Check the files for free without signing in. Verify your email to sign up for free. You can publish 10 static sites and one backend app (Node.js or Go). Only Node.js supports managed databases. Published pages are public.
 
 ## Install
 
@@ -35,8 +35,14 @@ Before uploading, the skill flags issues such as missing images and requests to 
 Since 0.5.0, the skill guides your local coding assistant through source edits. A check-only request leaves the files alone. Review the changes and tests after repair. The assistant defaults to three rounds of local edits at most and stops when it lacks evidence or makes no progress. Each upload still requires your browser approval.
 
 - For static sites, Chrome can render the homepage from an in-memory snapshot on your computer. The assistant checks resource paths, capitalization, script errors and mobile layout. Rendering runs page scripts, so only use it on trusted projects. Test external services and workflows separately.
-- For Vite and Node.js projects, the assistant uses the actual build or startup error to inspect the project and run appropriate tests.
+- For Vite, Node.js and Go projects, the assistant uses the actual build or startup error to inspect the project and run appropriate tests.
 - The assistant flags missing files, unknown endpoints, data migrations and permission issues. If a previous submission has an uncertain outcome, it checks the existing release before considering another upload.
+
+## Update a Go app
+
+Open the original module folder and ask DeployPop to check the files without uploading. For a project using Gin or other public dependencies, run `go mod tidy` and `go mod verify` in a trusted checkout. Review the changes and include both `go.mod` and `go.sum`. Module names and versions are visible to the configured proxy. Check with your host that the builder has a module proxy or preloaded dependencies. Local preflight cannot establish this. The hosted Gin test used a temporary proxy. Do not assume downloads are enabled for later builds.
+
+When ready, ask for a public update. Confirm the existing app and files in the browser. Cancel if the page offers to create a new app. Check the current version at the original address and exercise a dynamic endpoint. A failed build can leave the previous version online. See the [Go guide](https://github.com/deploypop/cli/blob/main/docs/guide.zh-CN.md#go-update) for troubleshooting.
 
 ## Automatic updates
 
