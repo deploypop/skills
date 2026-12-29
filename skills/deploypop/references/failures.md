@@ -10,8 +10,10 @@
 | viewport、overflow | 检查手机宽度设置、固定宽度、图片、长文本和布局最小宽度。保留桌面样式和缩放能力。 | 复查两个宽度，检查长内容和横向滚动 |
 | script、console、blank | 先排除资源缺失和外部接口被隔离。定位脚本入口、初始化顺序或运行时异常，按实际行为修正。 | 确认首屏绘制及相关交互 |
 | local、http、external、restricted | 只有确认同源接口或已知公开地址才能改引用。不要猜生产端点、替换为测试响应或移除安全检查。 | 给出需要额外验证的外部服务 |
-| DEPENDENCY_FAILED、BUILD_FAILED、OUTPUT_INVALID、BUILD_TIMEOUT | 检查清单、锁文件、大小写、离线构建脚本与首个构建错误。Vite 预期 dist/index.html。修源文件或配置，不手改构建产物，不盲目升级依赖或删除锁。 | 在可信项目用原有工具构建并检查入口和资源。单次超时不能证明代码错误。 |
-| START_FAILED | 核对 npm start 入口、生产依赖、监听地址和 PORT，按下方容器约定验证。 | 在隔离测试环境给定非默认端口，用测试数据检查启动、HTTP 响应并关闭自己启动的进程 |
+| Go 的 DEPENDENCY_FAILED、BUILD_FAILED、OUTPUT_INVALID、BUILD_TIMEOUT | 先看本次版本的下载数和缓存命中。核对 go.mod、go.sum、公开模块、编译器和 main 入口。有外部依赖且两项均为零时也检查构建器代理或预置目录。不能凭计数推断根因。 | 在可信目录执行 go mod verify 和禁用 CGO 的只读编译，不改锁文件来掩盖问题。超时先查原版本状态。 |
+| Go 的 START_FAILED | 检查入口与 PORT，不要添加 npm 脚本。 | 非默认端口启动，确认监听所有接口并核对响应。 |
+| Vite 或 Node.js 的 DEPENDENCY_FAILED、BUILD_FAILED、OUTPUT_INVALID、BUILD_TIMEOUT | 检查清单、锁文件、大小写、离线构建脚本与首个构建错误。Vite 预期 dist/index.html。修源文件或配置，不手改构建产物，不盲目升级依赖或删除锁。 | 在可信项目用原有工具构建并检查入口和资源。单次超时不能证明代码错误。 |
+| Node.js 的 START_FAILED | 核对 npm start 入口、生产依赖、监听地址和 PORT，按下方容器约定验证。 | 在隔离测试环境给定非默认端口，用测试数据检查启动、HTTP 响应并关闭自己启动的进程 |
 
 ## Node.js 启动约定
 

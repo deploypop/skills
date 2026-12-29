@@ -6,7 +6,7 @@
     "": {
       "name": "deploypop-skill-runtime",
       "dependencies": {
-        "deploypop": "0.5.0"
+        "deploypop": "0.5.1"
       }
     },
     "node_modules/@napi-rs/keyring": {
@@ -229,9 +229,9 @@
       }
     },
     "node_modules/deploypop": {
-      "version": "0.5.0",
-      "resolved": "https://registry.npmjs.org/deploypop/-/deploypop-0.5.0.tgz",
-      "integrity": "sha512-dVg05BiiHwtyM1E6qXBFt5RowoTzneBh7te8Ke9bmDTDrO34WnwU5gW1Ub9ke0NG+Pq4hAuFSytVerUb1tnxjQ==",
+      "version": "0.5.1",
+      "resolved": "https://registry.npmjs.org/deploypop/-/deploypop-0.5.1.tgz",
+      "integrity": "sha512-Zutkqqovg2+Zdkl/poYAiweqQK9XY8YSZr2HcWRlpsoK94lhQA0AIGZQkj5R8VR9Hpc0AfgVcOZC7H+V6pWFpA==",
       "license": "UNLICENSED",
       "dependencies": {
         "@napi-rs/keyring": "2.1.3",

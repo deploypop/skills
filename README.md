@@ -40,7 +40,7 @@ Since 0.5.0, the skill guides your local coding assistant through source edits. 
 
 ## Update a Go app
 
-Open the original module folder and ask DeployPop to check the files without uploading. For a project using Gin or other public dependencies, run `go mod tidy` and `go mod verify` in a trusted checkout. Review the changes and include both `go.mod` and `go.sum`. Module names and versions are visible to the configured proxy. Check with your host that the builder has a module proxy or preloaded dependencies. Local preflight cannot establish this. The hosted Gin test used a temporary proxy. Do not assume downloads are enabled for later builds.
+Open the original module folder and ask DeployPop to check the files without uploading. For a project using Gin or other public dependencies, run `go mod tidy` and `go mod verify` in a trusted checkout. Review the changes and include both `go.mod` and `go.sum`. Module names and versions are visible to the configured proxy. Check with your host that the builder has a module proxy or preloaded dependencies. Local preflight cannot establish this. The hosted build profile downloads public modules via the official Go proxy. Self-hosted builders start offline. Skill 0.7.1 uses Go-specific CLI messages for dependency, build and startup failures.
 
 When ready, ask for a public update. Confirm the existing app and files in the browser. Cancel if the page offers to create a new app. Check the current version at the original address and exercise a dynamic endpoint. A failed build can leave the previous version online. See the [Go guide](https://github.com/deploypop/cli/blob/main/docs/guide.zh-CN.md#go-update) for troubleshooting.
 
@@ -55,9 +55,9 @@ When ready, ask for a public update. Confirm the existing app and files in the b
 
 ## How it works
 
-The first check uses npm to fetch [deploypop@0.5.0](https://www.npmjs.com/package/deploypop/v/0.5.0) with install scripts disabled. It caches that version under `~/.deploypop/skill-cli`, outside your website. No global DeployPop install is needed. The check itself never uploads your project.
+The first check uses npm to fetch [deploypop@0.5.1](https://www.npmjs.com/package/deploypop/v/0.5.1) with install scripts disabled. It caches that version under `~/.deploypop/skill-cli`, outside your website. No global DeployPop install is needed. The check itself never uploads your project.
 
-DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.5.0) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
+DeployPop maintains both [the CLI](https://github.com/deploypop/cli/releases/tag/v0.5.1) and this skill. The standalone installer uses npm ci with [locked versions and package integrity values](skills/deploypop/scripts/cli-lock.json). Only the browser confirmation authorizes uploading the selected files and creating or updating a public app.
 
 Supports static folders with index.html, Vite and Node.js apps with a start script. Skill 0.7.0 also checks single-module Go projects locally. Ask for a Go preflight with DeployPop. Publishing requires a Go-enabled host. Go shares the Node.js slot and cannot use a managed database. Choose a single app folder. Remove secrets and private information before sharing. Use the [terminal workflow](https://github.com/deploypop/cli#quickstart) for a private server or a first import of existing data.
 
