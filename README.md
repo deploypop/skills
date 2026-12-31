@@ -4,7 +4,7 @@
 
 Turn a page on your computer into a link a friend can open. Check the files for free without signing in. Verify your email to sign up for free. You can publish 10 static sites and one backend app (Node.js or Go). Only Node.js supports managed databases. Published pages are public.
 
-**Upgrading to 0.8.0** — Run the install command below once. After you confirm locally, this version can send selected Node.js or Go sign-in settings and API credentials separately from source files. Environment files stay on your computer. Enforce access in your app and test the protected API after publishing.
+**Skill 0.8.1 upgrades automatically from 0.6.0 and later.** If you saw a reinstall prompt for 0.8.0, keep your existing installation. With updates enabled, the next scheduled check on use can go directly to 0.8.1. When publishing, review the settings your Node.js or Go app needs and confirm which values to send. The environment file stays on your computer.
 
 ## Install
 
