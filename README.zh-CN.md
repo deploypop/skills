@@ -4,6 +4,8 @@
 
 把电脑上的网页变成朋友能打开的网址。不登录也能检查文件。首次验证邮箱即可免费注册。每个账号可发布 10 个静态网页和 1 个后端应用（Node.js 或 Go），只有 Node.js 支持托管数据库。发布后任何人都能打开网页。
 
+**从旧版升级到 0.8.0**　请重新执行下方安装命令一次。新版支持在本机确认后，把 Node.js 或 Go 应用选中的登录配置和接口凭证单独发送到服务端。环境文件留在电脑上。请在应用里校验登录，并在上线后测试受保护的数据接口。
+
 ## 安装
 
 需要 Node.js 20 或更高版本和 npm。在终端执行一次，给当前用户的 Codex 和 Claude Code 安装或更新 DeployPop。只用一个助手时，可删掉另一个的名称。
@@ -40,7 +42,7 @@ npx -y skills add deploypop/skills -g -a codex claude-code -y
 
 ## 原址更新 Go 应用
 
-在原模块目录请助手先用 DeployPop 检查文件，不上传。使用 Gin 等公开依赖时，在可信目录运行 `go mod tidy` 和 `go mod verify`，复核变更并同时带上 `go.mod`、`go.sum`。模块名和版本对代理可见。请确认托管环境已启用模块代理或预置了依赖，本机预检无法确认这一点。托管版构建器用 Go 官方代理获取公开模块，自建版默认离线。Skill 0.7.1 会按 Go 项目的依赖、编译和启动阶段给出排错提示。
+在原模块目录请助手先用 DeployPop 检查文件，不上传。使用 Gin 等公开依赖时，在可信目录运行 `go mod tidy` 和 `go mod verify`，复核变更并同时带上 `go.mod`、`go.sum`。模块名和版本对代理可见。请确认托管环境已启用模块代理或预置了依赖，本机预检无法确认这一点。托管版构建器用 Go 官方代理获取公开模块，自建版默认离线。Skill 0.8.0 会按 Go 项目的依赖、编译和启动阶段给出排错提示。
 
 准备好后明确要求公开更新，在浏览器核对原应用和文件。若显示新建应用，先取消。发布后用原网址核对版本并试用动态接口。构建失败时原网址仍可能由旧版提供服务。详见[Go 更新与排错](https://github.com/deploypop/cli/blob/main/docs/guide.zh-CN.md#go-update)。
 
@@ -55,9 +57,9 @@ npx -y skills add deploypop/skills -g -a codex claude-code -y
 
 ## 运行方式
 
-首次检查时，技能通过 npm 获取 [deploypop@0.5.1](https://www.npmjs.com/package/deploypop/v/0.5.1)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
+首次检查时，技能通过 npm 获取 [deploypop@0.6.0](https://www.npmjs.com/package/deploypop/v/0.6.0)，禁用安装脚本。程序缓存在用户目录 `~/.deploypop/skill-cli` 下，无需全局安装 DeployPop。检查阶段不会上传作品。
 
-DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.5.1) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
+DeployPop 同时维护[配套 CLI](https://github.com/deploypop/cli/releases/tag/v0.6.0) 和此技能。独立安装时 npm ci 按[锁文件](skills/deploypop/scripts/cli-lock.json)核对各包的版本与完整性。只有在本机浏览器确认后，才会上传所选文件并创建或更新公开应用。
 
 支持含 index.html 的静态网页、Vite 项目和有 start 脚本的 Node.js 应用。Skill 0.7.0 起还可以说「用 DeployPop 在本机检查这个 Go 模块，不上传」。发布前请确认托管环境已启用 Go。Go 与 Node.js 共用一个后端名额，Go 不支持绑定托管数据库。请选中单个项目，移除凭据和私人资料。使用私有服务或首次迁移已有数据库时，请走[终端流程](https://github.com/deploypop/cli/blob/main/docs/README.zh-CN.md)。
 

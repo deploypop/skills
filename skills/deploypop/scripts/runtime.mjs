@@ -7,7 +7,7 @@ import { homedir } from 'node:os'
 import { join, dirname, delimiter, isAbsolute } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-// First-party package from https://github.com/deploypop/cli/releases/tag/v0.5.1
+// First-party package from https://github.com/deploypop/cli/releases/tag/v0.6.0
 // The lock pins SHA-512 for the CLI and each dependency, including optional binaries.
 const lock = readFileSync(new URL('./cli-lock.json', import.meta.url))
 const manifest = JSON.parse(lock).packages['']
